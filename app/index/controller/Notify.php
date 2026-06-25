@@ -146,11 +146,9 @@ class Notify extends \app\BaseController
 
         if (empty($data['apikey'])) {
             $temp = ['code' => 0, 'msg' => '请填写店员密钥!'];
-        }
-        if (empty($clerk_key)) {
+        } elseif (empty($clerk_key)) {
             $temp = ['code' => 0, 'msg' => '后台未设置店员密钥!'];
-        }
-        if ($clerk_key != $data['apikey']) {
+        } elseif ($clerk_key != $data['apikey']) {
             $temp = ['code' => 0, 'msg' => '请检查密钥信息是否正确!'];
         } else {
             $temp = ['code' => 1, 'msg' => '验证成功!'];
