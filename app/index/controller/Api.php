@@ -570,11 +570,9 @@ class Api extends \app\BaseController
 
         if (empty($data['key'])) {
             $temp = ['code' => 201, 'msg' => '请填写店员密钥!'];
-        }
-        if (empty($clerk_key)) {
+        } elseif (empty($clerk_key)) {
             $temp = ['code' => 201, 'msg' => '后台未设置店员密钥!'];
-        }
-        if ($clerk_key != $data['key']) {
+        } elseif ($clerk_key != $data['key']) {
             $temp = ['code' => 201, 'msg' => '请检查密钥信息是否正确!'];
         } else {
             $temp = ['code' => 200, 'msg' => '验证成功!'];
@@ -619,8 +617,9 @@ class Api extends \app\BaseController
 
             // 构建查询条件
             $where = [
-                ['channel_id', '=', $account['id']],
+                ['account_id', '=', $account['id']],
                 ['status', '=', 0],
+                ['type', '=', 'wxpay'],
                 ['out_time', '>', time()],
                 ['truemoney', '=',$data['money']]
             ];
@@ -639,7 +638,7 @@ class Api extends \app\BaseController
                 return json(['code' => 201, 'msg' => '订单超时或不存在']);
             }
         } else {
-            return json(['code' => 200, 'msg' => $result['msg']]);
+            return json(['code' => $result['code'], 'msg' => $result['msg']]);
         }
     }
 
